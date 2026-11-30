@@ -34,6 +34,7 @@ class TicketQueue {
     boolean isEmpty() {
         return size == 0;
     }
+    
 
     void enqueue(Ticket t) {
         Node newNode = new Node(t);
