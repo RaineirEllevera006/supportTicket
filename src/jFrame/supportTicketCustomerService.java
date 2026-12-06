@@ -85,6 +85,28 @@ public class supportTicketCustomerService {
             }
             return -1;
         }
+        
+        void bubbleSort() {
+            if (front == null || front.next == null) {
+                return;                  
+            }
+            boolean swapped;
+            
+            Node end = null;                          do {
+                swapped = false;
+                Node current = front;
+                while (current.next != end) {
+                    if (Integer.parseInt(current.data.id) > Integer.parseInt(current.next.data.id)) {
+                        Ticket temp = current.data;           
+                        current.data = current.next.data;     
+                        current.next.data = temp;             
+                        swapped = true;
+                    }
+                    current = current.next;
+                }
+                end = current;            
+            } while (swapped);
+        }
     }
 
     public static void main(String[] args) {
